@@ -1,0 +1,93 @@
+/* cart.css */
+
+/* === LIGHT THEME === */
+:root {
+  --brand: #0f766e;   /* main accent */
+  --bg: #ffffff;      /* background */
+  --panel: #f9fafb;   /* panel background */
+  --text: #111827;    /* text */
+  --muted: #6b7280;   /* muted text */
+  --border: rgba(0,0,0,.08);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Panels */
+.fc-cart__table,
+.fc-cart__summary,
+.fc-panel {
+  background: var(--panel) !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+
+/* Images */
+.fc-item__image img {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+/* Text */
+.fc-item__name, .fc-h2, .fc-h3 {
+  color: var(--text) !important;
+  font-weight: 600;
+}
+.fc-item__props, .fc-item__code, .fc-item__remove a {
+  color: var(--muted) !important;
+}
+
+/* Inputs */
+.fc-input, .fc-select, .fc-quantity input {
+  background: #fff !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+}
+
+/* Buttons */
+.fc-cart__btn--checkout {
+  background: var(--brand) !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  padding: 14px 20px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 20px rgba(15,118,110,.35);
+  transition: transform .1s ease, filter .2s ease;
+}
+.fc-cart__btn--checkout:hover {
+  filter: brightness(1.05);
+}
+.fc-cart__btn--checkout:active {
+  transform: translateY(1px);
+}
+
+/* === DARK THEME (auto if user prefers dark) === */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1215;
+    --panel: #0f1720;
+    --text: #e6eef6;
+    --muted: #9aa4b2;
+    --border: rgba(255,255,255,.1);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .fc-input, .fc-select, .fc-quantity input {
+    background: #0b1220 !important;
+    color: var(--text) !important;
+    border: 1px solid rgba(255,255,255,.2) !important;
+  }
+}
